@@ -1,0 +1,19 @@
+```mermaid
+sequenceDiagram
+    (3D) Client->>(3D) Client: get catalog endpoint
+    (3D) Client->>Catalog:Search (search term)
+    Catalog->>(3D) Client: list of Metadata
+    (3D) Client->>(3D) Client: get metadata record
+    (3D) Client->>ProcessService: get Process
+    ProcessService->>(3D) Client: Process as json
+    (3D) Client->>(3D) Client: parse inputs
+    (3D) Client->>(3D) Client: provide input URI's
+    (3D) Client->>Process: Execute (asynchronous)
+    Process->>Job: create
+    Process->>(3D) Client: started (Created 201)
+    Job-->>(3D) Client: callback success
+    (3D) Client->(3D) Client: Inform UI (popup)
+    (3D) Client->(3D) Client: parse output
+    (3D) Client->(3D) Client: add layer output
+    Job-->>(3D) Client: callback failed
+```
