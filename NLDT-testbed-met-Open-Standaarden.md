@@ -11,8 +11,9 @@ sequenceDiagram
     (3D) Client->>Process: Execute (asynchronous)
     Process->>Job: create
     Process->>(3D) Client: started (Created 201)
+    DataService->>Job: get datasets (from inputs)
     Job->>Job: Calculate
-    Job->>FeatureService: add result dataset (opt)
+    Job->>DataService: add result dataset (opt)
     Job->>Catalog: register dataset (opt)
     Job-->>(3D) Client: callback progress
     Job-->>(3D) Client: callback success
