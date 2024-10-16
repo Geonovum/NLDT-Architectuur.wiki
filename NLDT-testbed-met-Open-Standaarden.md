@@ -5,7 +5,7 @@ sequenceDiagram
     Catalog->>(3D) Client: list of Metadata
     (3D) Client->>(3D) Client: get metadata record
     (3D) Client->>ProcessService: get Process
-    ProcessService->>(3D) Client: Process as json
+    ProcessService->>(3D) Client: Process as json (aka process capabilities doc)
     (3D) Client->>(3D) Client: parse inputs
     (3D) Client->>(3D) Client: provide input URI's
     (3D) Client->>Process: Execute (asynchronous)
