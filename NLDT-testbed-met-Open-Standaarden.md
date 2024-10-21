@@ -12,6 +12,7 @@ sequenceDiagram
     Process->>Job: create
     Process->>(3D) Client: started (Created 201)
     DataService->>Job: get datasets (from inputs)
+    DataService->>Logging(Opt): Log
     Job->>Job: Calculate
     Job->>DataService: add result dataset (opt)
     Job->>Catalog: register dataset (opt)
