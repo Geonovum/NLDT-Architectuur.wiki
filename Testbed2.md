@@ -21,3 +21,5 @@ The actual questions and issues to be addressed are described in this document, 
 - Topic #2: Visualization
 - Topic #3: Data
 - Topic #4: Calculation models
+
+see https://github.com/Geonovum/DTaaS-Testbed2 for all info on Testbed2!
